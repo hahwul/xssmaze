@@ -5,7 +5,7 @@ on:
   release:
     types: [published]
 permissions:
-  contents: write
+  contents: read
 jobs:
   version-check:
     # VERSION is read from shard.yml at compile time; v0.4.0 shipped binaries
@@ -22,6 +22,8 @@ jobs:
           tag="${GITHUB_REF#refs/tags/}"
           [ "v$shard" = "$tag" ] || { echo "::error::shard.yml says $shard but the tag is $tag"; exit 1; }
   build:
+    permissions:
+      contents: write
     name: Build Binaries
     needs: version-check
     strategy:
